@@ -33,6 +33,16 @@
       </figure>
     </section>
 
+    <section class="trailer" aria-label="Trailer">
+      <div class="player">
+        <video controls playsinline preload="none" poster="img/trailer.jpg" width="1280" height="720" aria-label="Don't Melt trailer, 58 seconds">
+          <source src="video/dont_melt_trailer.mp4" type="video/mp4">
+          <a href="video/dont_melt_trailer.mp4">Watch the trailer</a>
+        </video>
+        <button class="play" type="button" aria-label="Play the trailer" hidden></button>
+      </div>
+    </section>
+
     <section class="worlds">
       <h2>Four worlds, one journey</h2>
       <p>Clear a world to open the next, and carry on with everything you've found. Each one ends with a showdown against the Mecha King, the leprechauns' leader in his walking furnace.</p>
@@ -68,6 +78,11 @@
         <p>Pelt leprechauns with snowballs, or fight up close with a Stick, Icicle Sword or Machete. Put out their fires before they spread.</p>
       </article>
       <article class="feature">
+        <img src="img/snowboard.png" alt="" width="64" height="64">
+        <h2>Slide into trouble</h2>
+        <p>Flick to slide into leprechauns and knock them flat, or slide clear of an attack for bonus points. The big blue ones stand firm!</p>
+      </article>
+      <article class="feature">
         <img src="img/jetpack.png" alt="" width="64" height="64">
         <h2>Grow stronger as you go</h2>
         <p>Level up and spend points on speed, throwing, freezing, toughness and more. Every world you clear earns a treasure and a reward for the next.</p>
@@ -86,6 +101,16 @@
         <img src="img/crown.png" alt="" width="64" height="64">
         <h2>Achievements to chase</h2>
         <p>Unlock achievements, from Snow Problem to Once in a Blue Moon, take on each world's own goal, or try the whole journey in one run.</p>
+      </article>
+      <article class="feature">
+        <img src="img/gold_top_hat.png" alt="" width="64" height="64">
+        <h2>Global leaderboards</h2>
+        <p>Sign in with Google Play Games to see the best scores from around the world, and which world each player reached.</p>
+      </article>
+      <article class="feature">
+        <img src="img/rucksack.png" alt="" width="64" height="64">
+        <h2>Pick up where you left off</h2>
+        <p>With Google Play Games, your progress is backed up, so it comes back when you change phones.</p>
       </article>
     </section>
 
@@ -107,5 +132,19 @@
       <a href="mailto:pr1s0ner@msn.com">pr1s0ner@msn.com</a>
     </footer>
   </main>
+
+  <script>
+    // The large play button over the trailer. Without scripts, the video's own controls still work.
+    const video = document.querySelector(".player video");
+    const play = document.querySelector(".player .play");
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener("click", () => {
+      video.controls = true;
+      video.focus();
+      video.play().catch(() => {});
+    });
+    video.addEventListener("play", () => { play.hidden = true; });
+  </script>
 </body>
 </html>
